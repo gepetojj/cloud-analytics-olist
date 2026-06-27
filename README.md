@@ -13,6 +13,7 @@ cloud-analytics-olist/
 │
 ├── etapa1-modelagem/
 │   ├── diagrama-dimensional.png
+│   ├── documentacao-dimensoes.xlsx
 │   └── diagrama-relacional.jpeg
 │
 ├── etapa2-etl/
@@ -34,6 +35,7 @@ cloud-analytics-olist/
 │
 └── etapa3-bi/
     ├── bi.sql
+    ├── dashboard.pdf
     └── relatorio.pdf
 ```
 
