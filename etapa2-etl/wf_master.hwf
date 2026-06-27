@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<workflow>
+  <name>wf_master</name>
+  <description>Workflow mestre: executa dimensoes e em seguida a tabela fato</description>
+  <parameters/>
+  <actions>
+    <action>
+      <name>START</name>
+      <type>SPECIAL_START</type>
+      <attributes/>
+    </action>
+    <action>
+      <name>Carregar Dimensoes</name>
+      <type>WORKFLOW</type>
+      <filename>${PROJECT_HOME}/workflows/wf_dimensoes.hwf</filename>
+      <run_configuration>local</run_configuration>
+    </action>
+    <action>
+      <name>Carregar Fato</name>
+      <type>WORKFLOW</type>
+      <filename>${PROJECT_HOME}/workflows/wf_fato.hwf</filename>
+      <run_configuration>local</run_configuration>
+    </action>
+    <action>
+      <name>SUCCESS</name>
+      <type>SPECIAL_OK</type>
+      <attributes/>
+    </action>
+  </actions>
+  <hops>
+    <hop><from>START</from><to>Carregar Dimensoes</to><enabled>Y</enabled></hop>
+    <hop><from>Carregar Dimensoes</from><to>Carregar Fato</to><enabled>Y</enabled></hop>
+    <hop><from>Carregar Fato</from><to>SUCCESS</to><enabled>Y</enabled></hop>
+  </hops>
+</workflow>

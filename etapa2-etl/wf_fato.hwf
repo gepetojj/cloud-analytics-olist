@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<workflow>
+  <name>wf_fato</name>
+  <description>Executa a carga da tabela fato apos todas as dimensoes estarem populadas</description>
+  <parameters/>
+  <actions>
+    <action>
+      <name>START</name>
+      <type>SPECIAL_START</type>
+      <attributes/>
+    </action>
+    <action>
+      <name>fato_vendas_logistica</name>
+      <type>PIPELINE</type>
+      <filename>${PROJECT_HOME}/pipelines/fato_vendas-11.hpl</filename>
+      <run_configuration>local</run_configuration>
+    </action>
+    <action>
+      <name>SUCCESS</name>
+      <type>SPECIAL_OK</type>
+      <attributes/>
+    </action>
+  </actions>
+  <hops>
+    <hop><from>START</from><to>fato_vendas_logistica</to><enabled>Y</enabled></hop>
+    <hop><from>fato_vendas_logistica</from><to>SUCCESS</to><enabled>Y</enabled></hop>
+  </hops>
+</workflow>
